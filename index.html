@@ -1,1 +1,106 @@
-
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>ZONZO | زونزو</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d30;--panel2:#1d2940;--text:#f7f8fc;--muted:#a8b2c7;--accent:#7c5cff;--accent2:#21c7a8;--line:#2b3851}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#111a2d);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:5;background:#0b1020eF;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:1px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#22c6ad);display:grid;place-items:center;font-weight:1000}
+header small{color:var(--muted);font-size:12px}.wrap{max-width:1050px;margin:auto;padding:22px 16px 90px}
+.hero{padding:28px 22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#211d49,#142c3b);margin-bottom:18px}
+.hero h1{font-size:clamp(27px,6vw,44px);margin:0 0 8px}.hero p{color:#d0d5e4;margin:0 0 18px;line-height:1.8}
+button,input,textarea{font:inherit}button{border:0;border-radius:13px;padding:11px 16px;background:var(--accent);color:white;font-weight:750;cursor:pointer}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.green{background:#119b80}button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}.card h2{font-size:19px;margin:0 0 14px}
+.field{display:block;width:100%;margin:9px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0e1627;color:white;outline:none}.field:focus{border-color:var(--accent)}
+.muted{color:var(--muted);font-size:13px;line-height:1.7}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{flex:1;min-width:90px}.tabs button.active{background:var(--accent2);color:#061b19}
+.post{padding:14px 0;border-top:1px solid var(--line)}.post:first-of-type{border-top:0}.post strong{display:block;margin-bottom:6px}.post p{margin:0 0 10px;line-height:1.8;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.chatrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7057ff,#23c9a8);display:grid;place-items:center;font-weight:900}
+.chatrow span{display:block;color:var(--muted);font-size:12px}.notice{background:#102d2a;border:1px solid #1b6b5c;color:#b8f4e6;padding:12px;border-radius:13px;font-size:13px;line-height:1.7}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:15px 12px 80px}.hero{padding:22px 17px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">Z</div><div>ZONZO <small style="display:block">زونزو — تواصل يجمعنا</small></div></div><button class="secondary" onclick="showSection('home')">الرئيسية</button></header>
+<main class="wrap">
+<section class="hero">
+<h1>أهلاً بك في ZONZO 👋</h1>
+<p>مساحة تجريبية للتواصل ومشاركة المنشورات والتعرّف على واجهة زونزو. ابدأ بإنشاء ملف تجريبي واستكشف الأقسام.</p>
+<button onclick="showSection('account')">ابدأ الآن</button>
+</section>
+<div class="grid">
+<aside>
+<section class="card" id="account">
+<h2>حسابك التجريبي</h2>
+<input class="field" id="name" placeholder="اكتب اسمك">
+<input class="field" id="email" type="email" placeholder="البريد الإلكتروني (اختياري)">
+<input class="field" id="phone" type="tel" placeholder="رقم الهاتف (اختياري)">
+<button class="green" style="width:100%" onclick="saveProfile()">حفظ الملف التجريبي</button>
+<p class="muted" id="profileStatus">لم يتم حفظ ملف بعد.</p>
+<div class="notice">تنبيه: هذا نموذج واجهة تجريبية فقط. لا ينشئ حساباً حقيقياً ولا يرسل رمز تحقق.</div>
+</section>
+<section class="card">
+<h2>أقسام زونزو</h2>
+<div class="tabs">
+<button class="active" id="tabHome" onclick="showSection('home')">المنشورات</button>
+<button class="secondary" id="tabChat" onclick="showSection('chat')">المحادثات</button>
+<button class="secondary" id="tabAbout" onclick="showSection('about')">حول التطبيق</button>
+</div>
+<p class="muted">يمكنك تجربة الأزرار والكتابة محلياً على هذا الجهاز.</p>
+</section>
+</aside>
+<section>
+<div class="card" id="home">
+<h2>شارك منشوراً</h2>
+<textarea class="field" id="postText" rows="3" placeholder="بماذا تفكر؟"></textarea>
+<button onclick="addPost()">نشر تجريبي</button>
+<div id="posts">
+<div class="post"><strong>فريق ZONZO</strong><p>مرحباً بك في النسخة التجريبية من زونزو! ✨</p><div class="muted">منشور ترحيبي</div></div>
+</div>
+</div>
+<div class="card hidden" id="chat">
+<h2>المحادثات</h2>
+<div class="chatrow"><div class="avatar">Z</div><div><b>مساعد زونزو</b><span>أهلاً بك! هذه محادثة توضيحية.</span></div></div>
+<input class="field" id="messageText" placeholder="اكتب رسالة تجريبية">
+<button onclick="sendMessage()">إرسال</button>
+<div id="messages" class="muted" style="margin-top:12px"></div>
+<p class="muted">المراسلة هنا محلية للعرض فقط، ولا تصل إلى مستخدمين آخرين.</p>
+</div>
+<div class="card hidden" id="about">
+<h2>عن ZONZO</h2>
+<p style="line-height:1.9">زونزو مشروع تطبيق تواصل اجتماعي. هذه النسخة تعرض تصميماً أولياً يعمل في المتصفح، وتحتاج النسخة العامة إلى خادم وقاعدة بيانات ونظام تسجيل دخول آمن قبل إطلاق المحادثات الحقيقية.</p>
+<div class="notice">لا تضع كلمات مرور أو معلومات خاصة في هذه النسخة التجريبية.</div>
+</div>
+</section>
+</div>
+<footer>© ZONZO — نسخة تجريبية للعرض والتطوير</footer>
+</main>
+<script>
+function showSection(id){
+ ['home','chat','about'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));
+ ['tabHome','tabChat','tabAbout'].forEach(x=>document.getElementById(x).classList.remove('active'));
+ const map={home:'tabHome',chat:'tabChat',about:'tabAbout'};document.getElementById(map[id]).classList.add('active');
+}
+function saveProfile(){
+ const n=document.getElementById('name').value.trim();
+ if(!n){alert('اكتب اسمك أولاً');return}
+ try{localStorage.setItem('zonzo_profile',JSON.stringify({name:n,email:document.getElementById('email').value,phone:document.getElementById('phone').value}));}catch(e){}
+ document.getElementById('profileStatus').textContent='تم حفظ الملف التجريبي باسم: '+n;
+}
+function addPost(){
+ const t=document.getElementById('postText').value.trim();if(!t){alert('اكتب شيئاً قبل النشر');return}
+ const p=document.createElement('div');p.className='post';const b=document.createElement('strong');b.textContent=(document.getElementById('name').value.trim()||'زائر ZONZO');const body=document.createElement('p');body.textContent=t;const small=document.createElement('div');small.className='muted';small.textContent='الآن • منشور تجريبي';p.append(b,body,small);document.getElementById('posts').prepend(p);document.getElementById('postText').value='';
+}
+function sendMessage(){
+ const input=document.getElementById('messageText');const t=input.value.trim();if(!t){alert('اكتب رسالة أولاً');return}
+ const p=document.createElement('p');p.textContent='أنت: '+t;document.getElementById('messages').appendChild(p);input.value='';
+}
+try{const p=JSON.parse(localStorage.getItem('zonzo_profile')||'null');if(p){document.getElementById('name').value=p.name||'';document.getElementById('email').value=p.email||'';document.getElementById('phone').value=p.phone||'';document.getElementById('profileStatus').textContent='مرحباً بعودتك، '+p.name;}}catch(e){}
+</script>
+</body>
+</html>

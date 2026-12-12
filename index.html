@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#0b1020;--panel:#151d30;--panel2:#1d2940;--text:#f7f8fc;--muted:#a8b2c7;--accent:#7c5cff;--accent2:#21c7a8;--line:#2b3851}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1020,#111a2d);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:#0b1020eF;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:5;background:#0b1020ef;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:1px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#22c6ad);display:grid;place-items:center;font-weight:1000}
 header small{color:var(--muted);font-size:12px}.wrap{max-width:1050px;margin:auto;padding:22px 16px 90px}
 .hero{padding:28px 22px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,#211d49,#142c3b);margin-bottom:18px}
@@ -17,11 +17,13 @@ button,input,textarea{font:inherit}button{border:0;border-radius:13px;padding:11
 .grid{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px}.card h2{font-size:19px;margin:0 0 14px}
 .field{display:block;width:100%;margin:9px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#0e1627;color:white;outline:none}.field:focus{border-color:var(--accent)}
 .muted{color:var(--muted);font-size:13px;line-height:1.7}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs button{flex:1;min-width:90px}.tabs button.active{background:var(--accent2);color:#061b19}
-.post{padding:14px 0;border-top:1px solid var(--line)}.post:first-of-type{border-top:0}.post strong{display:block;margin-bottom:6px}.post p{margin:0 0 10px;line-height:1.8;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.post{padding:14px 0;border-top:1px solid var(--line)}.post:first-of-type{border-top:0}.post strong{display:block;margin-bottom:6px}.post p{margin:0 0 10px;line-height:1.8;white-space:pre-wrap}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.action-btn{background:#202d46;border:1px solid #354563;padding:8px 11px;font-size:13px}.action-btn.liked{background:#49243b;border-color:#a33d72}.action-btn.gift{background:#382c55;border-color:#68509c}
+.comment-area{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}.comment-list{font-size:13px;color:#d7deec}.comment-item{padding:7px 10px;background:#0e1627;border-radius:10px;margin:6px 0;white-space:pre-wrap}
 .chatrow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#7057ff,#23c9a8);display:grid;place-items:center;font-weight:900}
-.chatrow span{display:block;color:var(--muted);font-size:12px}.notice{background:#102d2a;border:1px solid #1b6b5c;color:#b8f4e6;padding:12px;border-radius:13px;font-size:13px;line-height:1.7}
-footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
-.hidden{display:none!important}
+.notice{background:#102d2a;border:1px solid #1b6b5c;color:#b8f4e6;padding:12px;border-radius:13px;font-size:13px;line-height:1.7}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}.hidden{display:none!important}
+.video-preview{width:100%;max-height:420px;background:#050914;border-radius:14px;margin:10px 0;object-fit:contain}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:15px 12px 80px}.hero{padding:22px 17px}}
 </style>
 </head>
@@ -30,7 +32,7 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <main class="wrap">
 <section class="hero">
 <h1>أهلاً بك في ZONZO 👋</h1>
-<p>مساحة تجريبية للتواصل ومشاركة المنشورات والتعرّف على واجهة زونزو. ابدأ بإنشاء ملف تجريبي واستكشف الأقسام.</p>
+<p>شارك منشوراتك ومقاطعك، وتفاعل مع الآخرين بالإعجاب والتعليقات والهدايا.</p>
 <button onclick="showSection('account')">ابدأ الآن</button>
 </section>
 <div class="grid">
@@ -42,7 +44,7 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <input class="field" id="phone" type="tel" placeholder="رقم الهاتف (اختياري)">
 <button class="green" style="width:100%" onclick="saveProfile()">حفظ الملف التجريبي</button>
 <p class="muted" id="profileStatus">لم يتم حفظ ملف بعد.</p>
-<div class="notice">تنبيه: هذا نموذج واجهة تجريبية فقط. لا ينشئ حساباً حقيقياً ولا يرسل رمز تحقق.</div>
+<div class="notice">هذه نسخة تجريبية على جهازك فقط؛ لا تضع كلمات مرور أو معلومات خاصة هنا.</div>
 </section>
 <section class="card">
 <h2>أقسام زونزو</h2>
@@ -51,21 +53,36 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 <button class="secondary" id="tabChat" onclick="showSection('chat')">المحادثات</button>
 <button class="secondary" id="tabAbout" onclick="showSection('about')">حول التطبيق</button>
 </div>
-<p class="muted">يمكنك تجربة الأزرار والكتابة محلياً على هذا الجهاز.</p>
+<p class="muted">الأزرار والتفاعلات تعمل كتجربة محلية على هذا الجهاز.</p>
 </section>
 </aside>
 <section>
 <div class="card" id="home">
-<h2>شارك منشوراً</h2>
+<h2>شارك منشوراً أو مقطع فيديو</h2>
 <textarea class="field" id="postText" rows="3" placeholder="بماذا تفكر؟"></textarea>
+<label class="muted" for="videoFile">إضافة مقطع فيديو (اختياري)</label>
+<input class="field" id="videoFile" type="file" accept="video/*">
 <button onclick="addPost()">نشر تجريبي</button>
 <div id="posts">
-<div class="post"><strong>فريق ZONZO</strong><p>مرحباً بك في النسخة التجريبية من زونزو! ✨</p><div class="muted">منشور ترحيبي</div></div>
+<article class="post" data-post-id="welcome">
+<strong>فريق ZONZO</strong>
+<p>مرحباً بك في النسخة التجريبية من زونزو! ✨ جرّب أزرار التفاعل أدناه.</p>
+<div class="muted">منشور ترحيبي</div>
+<div class="actions">
+<button class="action-btn" onclick="likePost(this)">🤍 إعجاب <span class="count">0</span></button>
+<button class="action-btn" onclick="toggleComments(this)">💬 تعليق</button>
+<button class="action-btn" onclick="sharePost(this)">↗ مشاركة</button>
+<button class="action-btn gift" onclick="giveGift(this,'🎁 هدية')">🎁 هدية <span class="count">0</span></button>
+<button class="action-btn gift" onclick="giveGift(this,'🌹 وردة')">🌹 وردة <span class="count">0</span></button>
+<button class="action-btn gift" onclick="giveGift(this,'👑 تاج')">👑 تاج <span class="count">0</span></button>
+</div>
+<div class="comment-area hidden"><input class="field comment-input" placeholder="اكتب تعليقك..."><button class="secondary" onclick="addComment(this)">إرسال التعليق</button><div class="comment-list"></div></div>
+</article>
 </div>
 </div>
 <div class="card hidden" id="chat">
 <h2>المحادثات</h2>
-<div class="chatrow"><div class="avatar">Z</div><div><b>مساعد زونزو</b><span>أهلاً بك! هذه محادثة توضيحية.</span></div></div>
+<div class="chatrow"><div class="avatar">Z</div><div><b>مساعد زونزو</b><span class="muted">أهلاً بك! هذه محادثة توضيحية.</span></div></div>
 <input class="field" id="messageText" placeholder="اكتب رسالة تجريبية">
 <button onclick="sendMessage()">إرسال</button>
 <div id="messages" class="muted" style="margin-top:12px"></div>
@@ -73,8 +90,8 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
 </div>
 <div class="card hidden" id="about">
 <h2>عن ZONZO</h2>
-<p style="line-height:1.9">زونزو مشروع تطبيق تواصل اجتماعي. هذه النسخة تعرض تصميماً أولياً يعمل في المتصفح، وتحتاج النسخة العامة إلى خادم وقاعدة بيانات ونظام تسجيل دخول آمن قبل إطلاق المحادثات الحقيقية.</p>
-<div class="notice">لا تضع كلمات مرور أو معلومات خاصة في هذه النسخة التجريبية.</div>
+<p style="line-height:1.9">زونزو مشروع تطبيق تواصل اجتماعي. هذه نسخة أولية تعمل في المتصفح، وتحتاج النسخة العامة إلى خادم وقاعدة بيانات وتسجيل دخول آمن حتى تظهر التفاعلات لكل المستخدمين.</p>
+<div class="notice">الهدايا والورود والتيجان هنا رمزية ومجانية للتجربة، وليست لها قيمة مالية.</div>
 </div>
 </section>
 </div>
@@ -92,15 +109,46 @@ function saveProfile(){
  try{localStorage.setItem('zonzo_profile',JSON.stringify({name:n,email:document.getElementById('email').value,phone:document.getElementById('phone').value}));}catch(e){}
  document.getElementById('profileStatus').textContent='تم حفظ الملف التجريبي باسم: '+n;
 }
+function makeActions(){
+ const d=document.createElement('div');d.className='actions';
+ d.innerHTML='<button class="action-btn" onclick="likePost(this)">🤍 إعجاب <span class="count">0</span></button><button class="action-btn" onclick="toggleComments(this)">💬 تعليق</button><button class="action-btn" onclick="sharePost(this)">↗ مشاركة</button><button class="action-btn gift" onclick="giveGift(this,\\'🎁 هدية\\')">🎁 هدية <span class="count">0</span></button><button class="action-btn gift" onclick="giveGift(this,\\'🌹 وردة\\')">🌹 وردة <span class="count">0</span></button><button class="action-btn gift" onclick="giveGift(this,\\'👑 تاج\\')">👑 تاج <span class="count">0</span></button>';
+ return d;
+}
 function addPost(){
- const t=document.getElementById('postText').value.trim();if(!t){alert('اكتب شيئاً قبل النشر');return}
- const p=document.createElement('div');p.className='post';const b=document.createElement('strong');b.textContent=(document.getElementById('name').value.trim()||'زائر ZONZO');const body=document.createElement('p');body.textContent=t;const small=document.createElement('div');small.className='muted';small.textContent='الآن • منشور تجريبي';p.append(b,body,small);document.getElementById('posts').prepend(p);document.getElementById('postText').value='';
+ const t=document.getElementById('postText').value.trim(),file=document.getElementById('videoFile').files[0];
+ if(!t&&!file){alert('اكتب منشوراً أو اختر مقطع فيديو');return}
+ const p=document.createElement('article');p.className='post';
+ const b=document.createElement('strong');b.textContent=document.getElementById('name').value.trim()||'زائر ZONZO';
+ p.appendChild(b);
+ if(t){const body=document.createElement('p');body.textContent=t;p.appendChild(body)}
+ if(file){if(!file.type.startsWith('video/')){alert('اختر ملف فيديو فقط');return}const v=document.createElement('video');v.className='video-preview';v.controls=true;v.src=URL.createObjectURL(file);p.appendChild(v)}
+ const small=document.createElement('div');small.className='muted';small.textContent='الآن • منشور تجريبي';p.appendChild(small);
+ p.appendChild(makeActions());
+ const comments=document.createElement('div');comments.className='comment-area hidden';comments.innerHTML='<input class="field comment-input" placeholder="اكتب تعليقك..."><button class="secondary" onclick="addComment(this)">إرسال التعليق</button><div class="comment-list"></div>';p.appendChild(comments);
+ document.getElementById('posts').prepend(p);document.getElementById('postText').value='';document.getElementById('videoFile').value='';
+}
+function likePost(btn){
+ const count=btn.querySelector('.count');const liked=btn.classList.toggle('liked');
+ let n=Number(count.textContent)||0;n+=liked?1:-1;count.textContent=n;btn.firstChild.textContent=liked?'❤️ إعجاب ':'🤍 إعجاب ';
+}
+function toggleComments(btn){const area=btn.closest('.post').querySelector('.comment-area');area.classList.toggle('hidden');if(!area.classList.contains('hidden'))area.querySelector('input').focus()}
+function addComment(btn){
+ const area=btn.closest('.comment-area'),input=area.querySelector('.comment-input'),t=input.value.trim();if(!t){alert('اكتب تعليقك أولاً');return}
+ const item=document.createElement('div');item.className='comment-item';item.textContent=(document.getElementById('name').value.trim()||'زائر')+': '+t;area.querySelector('.comment-list').appendChild(item);input.value='';
+}
+function giveGift(btn,label){const count=btn.querySelector('.count');count.textContent=(Number(count.textContent)||0)+1;alert('تم إرسال '+label+' بشكل تجريبي 🌟')}
+async function sharePost(btn){
+ const post=btn.closest('.post'),text=post.querySelector('p')?.textContent||'مقطع من ZONZO';
+ try{if(navigator.share){await navigator.share({title:'ZONZO',text:text,url:location.href})}
+ else if(navigator.clipboard){await navigator.clipboard.writeText(text+' — '+location.href);alert('تم نسخ نص المشاركة والرابط')}
+ else{alert('يمكنك نسخ رابط الصفحة من شريط المتصفح')}}
+ catch(e){if(e.name!=='AbortError')alert('تعذرت المشاركة من هذا المتصفح')}
 }
 function sendMessage(){
- const input=document.getElementById('messageText');const t=input.value.trim();if(!t){alert('اكتب رسالة أولاً');return}
+ const input=document.getElementById('messageText'),t=input.value.trim();if(!t){alert('اكتب رسالة أولاً');return}
  const p=document.createElement('p');p.textContent='أنت: '+t;document.getElementById('messages').appendChild(p);input.value='';
 }
 try{const p=JSON.parse(localStorage.getItem('zonzo_profile')||'null');if(p){document.getElementById('name').value=p.name||'';document.getElementById('email').value=p.email||'';document.getElementById('phone').value=p.phone||'';document.getElementById('profileStatus').textContent='مرحباً بعودتك، '+p.name;}}catch(e){}
 </script>
 </body>
-</hml>
+</html>
